@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaivansh Dang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE professional portfolio: quiet, confident, scannable in 10 seconds
+   IDEA a fund factsheet crossed with a product studio's case-study page
+   PICTURE a live efficient frontier on a mint field, then a gallery of drawn dashboard thumbnails
+   COLOUR white and near-black, one mint field for results; night is black with mint as ink
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT laptop: name and pitch left, mint chart panel right; phone: name, chart, slider, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0b0d);--ink:light-dark(#0f1115,#eef1f4);--muted:light-dark(#5b6270,#9aa3ae);--line:light-dark(#e6e8ec,#23262c);--soft:light-dark(#f6f7f8,#121418);--mint:light-dark(#b8f5d0,#b8f5d0);--mintink:#0f1115;--deep:light-dark(#0f1115,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.06;margin:0}
+h2{font-size:clamp(28px,3.4vw,42px);text-wrap:balance}
+h3{font-size:19px}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,84px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:14px max(5vw,16px)}
+nav b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--muted);padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.photo{position:relative;width:96px;height:96px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font:700 34px "Space Grotesk",system-ui,sans-serif;color:var(--muted);margin-bottom:22px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(46px,6.4vw,84px);font-weight:700}
+.role{font-size:clamp(19px,2vw,24px);font-weight:500;margin:14px 0 16px;color:var(--muted)}
+.role b{color:var(--ink);font-weight:600}
+.lead{font-size:17px;max-width:33em;margin:0 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 26px;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.facts li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fbf71;margin-right:8px;vertical-align:middle}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mail{margin-top:14px;font-size:15px;color:var(--muted)}
+.panel{background:var(--mint);color:var(--mintink);border-radius:22px;padding:22px}
+.panel h3{font-size:18px}
+.panel p{margin:4px 0 0;font-size:14px;color:#2b3a33}
+.fig{position:relative;height:290px;margin:12px 0 6px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:#2b3a33}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.ctrl label{font-size:14px;font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:#0f1115;background:transparent}
+input[type=range]:focus-visible{outline:2px solid #0f1115;outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.read div{background:rgba(255,255,255,.55);border-radius:12px;padding:8px 12px}
+.read span{display:block;font-size:13px;color:#2b3a33}
+.read b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:22px;font-variant-numeric:tabular-nums}
+.w{margin-top:12px;display:grid;gap:6px}
+.wrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.wbar{height:8px;border-radius:4px;background:rgba(15,17,21,.12);overflow:hidden}
+.wbar i{display:block;height:100%;background:#0f1115;border-radius:4px;transition:width .25s}
+.wrow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:#3d4c45;margin:12px 0 0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:30px}
+.sec-head p{margin:0;color:var(--muted);max-width:36em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.stat{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 18px}
+.stat b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(34px,4vw,48px);line-height:1}
+.stat span{display:block;margin-top:10px;font-size:15px;color:var(--muted)}
+.soft{background:var(--soft)}
+.dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:150px;background:var(--soft);border-bottom:1px solid var(--line)}
+.thumb svg{width:100%;height:100%;display:block}
+.card div.body{padding:16px 18px 18px}
+.card h3{font-size:17px}
+.card .dom{font-size:13px;color:var(--muted);margin-top:4px}
+.card p{margin:10px 0 0;font-size:15px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.case{border:1px solid var(--line);border-radius:16px;padding:24px}
+.case h3{margin-bottom:14px}
+.case dl{margin:0;display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px 12px;font-size:15px}
+.case dt{color:var(--muted)}
+.case dd{margin:0}
+.case .res{font-weight:600}
+.case .res mark{background:var(--mint);color:var(--mintink);padding:1px 4px;border-radius:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.tl{margin:4px 0 30px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.track{display:flex;height:44px;border-radius:12px;overflow:hidden;background:var(--soft)}
+.track div{display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;border-right:2px solid var(--bg)}
+.jobs{display:grid}
+.job{display:grid;grid-template-columns:12em minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.job .when{color:var(--muted);font-size:15px;white-space:nowrap}
+.job h3 small{display:block;font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:15px;color:var(--muted);margin-top:4px;letter-spacing:0}
+.job ul{margin:10px 0 0;padding-left:1.1em}
+.job li{margin-bottom:6px}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:26px}
+.sk h3{font-size:17px;margin-bottom:10px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;margin-top:18px}
+.edu div{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.edu b{display:block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px}
+.edu span{color:var(--muted);font-size:15px}
+footer .wrap{background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+footer p{margin:10px 0 0;opacity:.8}
+footer .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+footer .btn.main{background:var(--mint);color:#0f1115;border-color:var(--mint)}
+.small{font-size:13px;color:var(--muted);text-align:center;margin-top:22px}
+@media(max-width:900px){.hero .wrap,.proj{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{font-size:14px}.job{grid-template-columns:minmax(0,1fr);gap:4px}.read b{font-size:18px}.case dl{grid-template-columns:minmax(0,1fr)}.case dt{margin-top:6px}footer .wrap{grid-template-columns:minmax(0,1fr)}.track div{font-size:12px;padding:0 6px}table{font-size:13px}th,td{padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wbar i{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<b>Jaivansh Dang</b>
+<a href="#impact">Impact</a><a href="#dashboards">Dashboards</a><a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#project">Project</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+<div>
+<div class="photo" id="photo">JD<img src="photo.jpg" alt="Jaivansh Dang" onerror="this.remove()" style="position:absolute;inset:0"></div>
+<h1>Jaivansh Dang</h1>
+<p class="role"><b>Analytics Engineer</b> working where finance, data and AI meet</p>
+<p class="lead">I build Databricks data models, Power BI dashboards and AI agents for CNH Industrial across India, Thailand and Australia. Finance graduate and CFA Level II candidate, known for tracing numbers that don't match back to their root cause.</p>
+<ul class="facts"><li>Open to work</li><li>India, Dubai, Singapore or remote</li><li>CFA Level II candidate</li></ul>
+<div class="cta">
+<a class="btn main" href="https://www.linkedin.com/in/jaivansh-dang">LinkedIn</a>
+<a class="btn" href="https://github.com/Jaivanshdang">GitHub</a>
+<a class="btn" href="mailto:Jaivansh.dang1@gmail.com">Email</a>
+</div>
+<p class="mail">Jaivansh.dang1@gmail.com</p>
+</div>
+<div class="panel" aria-label="Interactive efficient frontier">
+<h3>Try it: build an optimal portfolio</h3>
+<p>Move your risk appetite. The portfolio slides along the efficient frontier and its weights update.</p>
+<div class="fig"><svg id="ef" role="img" aria-label="Efficient frontier chart"></svg></div>
+<div class="ctrl"><label for="risk">Risk appetite</label><input id="risk" type="range" min="0" max="100" value="45"></div>
+<div class="read"><div><span>Expected return</span><b id="rRet">–</b></div><div><span>Volatility</span><b id="rVol">–</b></div><div><span>Sharpe ratio</span><b id="rSh">–</b></div></div>
+<div class="w" id="weights"></div>
+<p class="note">Illustrative assumptions for three asset classes, long-only.</p>
+</div>
+</div></header>
+
+<section id="impact" class="band" style="padding-top:0"><div class="wrap">
+<div class="stats">
+<div class="stat"><b>5+</b><span>years in data, reporting and BI</span></div>
+<div class="stat"><b>10+</b><span>dashboards built across manufacturing, telematics, sales and CX</span></div>
+<div class="stat"><b>3,300+</b><span>records migrated to Databricks and signed off</span></div>
+<div class="stat"><b>571</b><span>records with a hidden source defect, proven in Python</span></div>
+<div class="stat"><b>200+</b><span>people trained globally</span></div>
+<div class="stat"><b>98%</b><span>fewer reporting errors on benefits claims</span></div>
+</div>
+</div></section>
+
+<section id="dashboards" class="band soft"><div class="wrap">
+<div class="sec-head"><h2>Dashboards I've built</h2><p>Power BI on Databricks for CNH Industrial plants, fleets, dealers and customer teams. Thumbnails are stylised; client data stays private.</p></div>
+<div class="dash" id="dash"></div>
+</div></section>
+
+<section id="work" class="band"><div class="wrap">
+<div class="sec-head"><h2>Case studies</h2><p>Each told as: accomplished X, measured by Y, by doing Z.</p></div>
+<div class="cases" id="cases"></div>
+</div></section>
+
+<section id="experience" class="band soft"><div class="wrap">
+<div class="sec-head"><h2>Experience</h2><p>From operations data to analytics engineering, 2021 to today.</p></div>
+<div class="tl" aria-hidden="true">
+<div class="axis"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+<div class="track" id="track"></div>
+</div>
+<div class="jobs" id="jobs"></div>
+</div></section>
+
+<section id="project" class="band"><div class="wrap proj">
+<div>
+<h2>Open-source factor model</h2>
+<p>A Python package written from scratch: Fama-French factor exposures, a B F Bᵀ + D risk model, long-only mean-variance optimisation, factor attribution and a walk-forward backtest, with 13 unit tests.</p>
+<p>The honest finding: the optimised portfolio did not beat equal weight out of sample. Expected returns estimated from 60 months of history are noisy, and the optimiser concentrates in whatever looks best by chance. Shrinkage and Black-Litterman are next.</p>
+<div class="cta" style="margin-top:20px"><a class="btn main" href="https://github.com/Jaivanshdang/factor-model">View the code</a></div>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Out-of-sample backtest</th><th class="n">Max Sharpe</th><th class="n">Equal weight</th></tr></thead>
+<tbody>
+<tr><td>Annual return</td><td class="n">9.9%</td><td class="n">10.8%</td></tr>
+<tr><td>Annual volatility</td><td class="n">15.8%</td><td class="n">15.3%</td></tr>
+<tr><td>Sharpe ratio</td><td class="n">0.52</td><td class="n">0.59</td></tr>
+<tr><td>Max drawdown</td><td class="n">−25.5%</td><td class="n">−22.0%</td></tr>
+</tbody></table>
+<p style="font-size:13px;color:var(--muted)">20 assets, monthly rebalance, 15% weight cap, synthetic data so it runs offline.</p></div>
+</div></section>
+
+<section id="skills" class="band soft"><div class="wrap">
+<div class="sec-head"><h2>Skills and education</h2></div>
+<div class="skills" id="skills-grid"></div>
+<div class="edu">
+<div><b>CFA Program, Level II candidate</b><span>Results January 2027 · Level I passed</span></div>
+<div><b>BBA (Finance)</b><span>Delhi Technological University · 2018 – 2021</span></div>
+<div><b>Generative AI and Responsible AI</b><span>Google</span></div>
+</div>
+</div></section>
+
+<footer id="contact" class="band"><div class="wrap">
+<div>
+<h2>Let's work together</h2>
+<p>Analytics engineering, BI and financial data roles in India, Dubai, Singapore or remote.</p>
+<p>Jaivansh.dang1@gmail.com · New Delhi, India</p>
+</div>
+<div class="cta"><a class="btn main" href="mailto:Jaivansh.dang1@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/jaivansh-dang">LinkedIn</a><a class="btn" href="https://github.com/Jaivanshdang">GitHub</a></div>
+</div>
+<p class="small">© 2026 Jaivansh Dang</p>
+</footer>
+
+<script>
+{
+// seeded random for stable thumbnails
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const thumb=(kind)=>{
+ const ink='currentColor';let g='<svg viewBox="0 0 320 150" preserveAspectRatio="none" style="color:var(--ink)">';
+ // KPI cards row
+ for(let i=0;i<3;i++){g+=`<rect x="${14+i*100}" y="14" width="90" height="30" rx="6" fill="var(--bg)" stroke="var(--line)"/><rect x="${22+i*100}" y="22" width="${30+rnd()*30}" height="5" rx="2" fill="${ink}" opacity=".25"/><rect x="${22+i*100}" y="31" width="${20+rnd()*20}" height="7" rx="2" fill="${i===0?'#2fbf71':ink}" opacity="${i===0?1:.8}"/>`}
+ g+=`<rect x="14" y="54" width="292" height="84" rx="8" fill="var(--bg)" stroke="var(--line)"/>`;
+ if(kind==='bars'){for(let i=0;i<12;i++){const h=15+rnd()*55;g+=`<rect x="${26+i*23}" y="${130-h}" width="14" height="${h}" rx="2" fill="${i===11?'#2fbf71':ink}" opacity="${i===11?1:.7}"/>`}}
+ else if(kind==='line'){let d='';for(let i=0;i<=14;i++){const y=118-i*3.5-rnd()*22;d+=(i?'L':'M')+(24+i*19.5)+','+y}g+=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="2.5"/><path d="${d}L297,130L24,130Z" fill="#2fbf71" opacity=".18"/>`}
+ else if(kind==='matrix'){for(let r=0;r<5;r++)for(let c=0;c<7;c++){g+=`<rect x="${24+c*40}" y="${62+r*14}" width="34" height="9" rx="2" fill="${ink}" opacity="${(0.12+rnd()*0.6).toFixed(2)}"/>`}}
+ else if(kind==='donut'){g+=`<circle cx="80" cy="96" r="30" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="80" cy="96" r="30" fill="none" stroke="#2fbf71" stroke-width="14" stroke-dasharray="130 200" transform="rotate(-90 80 96)"/>`;for(let i=0;i<4;i++){const w=60+rnd()*100;g+=`<rect x="140" y="${70+i*15}" width="${w}" height="8" rx="2" fill="${ink}" opacity=".7"/>`}}
+ else if(kind==='gantt'){for(let i=0;i<5;i++){const x=40+rnd()*120,w=50+rnd()*110;g+=`<rect x="${x}" y="${64+i*14}" width="${w}" height="9" rx="4" fill="${i===2?'#2fbf71':ink}" opacity="${i===2?1:.7}"/>`}}
+ else{for(let i=0;i<5;i++){g+=`<rect x="24" y="${64+i*14}" width="80" height="7" rx="2" fill="${ink}" opacity=".3"/><rect x="120" y="${64+i*14}" width="${40+rnd()*130}" height="7" rx="2" fill="${ink}" opacity=".75"/>`}}
+ return g+'</svg>';
+};
+const dash=[
+{t:"Noida Manufacturing Dashboard",d:"Manufacturing · Plant operations",p:"Production, out-the-gate shipments and in-line tracking, reconciled monthly against the ERP at serial level.",k:"matrix"},
+{t:"Pune Manufacturing Report",d:"Manufacturing · SQDC",p:"Safety, quality, delivery and cost, plus paint shop, fabrication and LCB performance against plan.",k:"bars"},
+{t:"Sugarcane Harvester Telematics",d:"Telematics · IoT",p:"Utilisation, fuel, sensor breaches, machine health and predictive maintenance, with customer-level security.",k:"line"},
+{t:"Tractor, Axle & PTO Sales and Production",d:"Sales · Production",p:"Month and year matrices of sales versus production with domestic, SAARC and export roll-ups.",k:"matrix"},
+{t:"Component Shortage Report",d:"Supply chain",p:"Shortages for active production orders, planned demand versus on-hand stock by part type.",k:"table"},
+{t:"Recommendation: AI vs Manual Validation",d:"Customer experience · AI",p:"Compares AI-scored call ratings with call-centre ratings across parameters, with drill-through.",k:"donut"},
+{t:"Call Quality Accuracy Dashboard",d:"Customer experience",p:"Accuracy of AI ratings by parameter and score bracket, with a rolling date window.",k:"bars"},
+{t:"DSP Smiles Dealer Rewards",d:"Sales · Dealer network",p:"Dealer sales-person rewards, migrated from Excel and SQL Server to Databricks.",k:"table"},
+{t:"Customer Adoption Dashboard",d:"Customer · Digital",p:"App onboarding and installation coverage for delivered vehicles, audited and restored from a dead 2024 build.",k:"line"},
+{t:"Project Tracker for IT-APAC",d:"Delivery · Azure DevOps",p:"Project stages, hours consumed versus estimated, blockers and team workload in one view.",k:"gantt"}
+];
+document.getElementById('dash').innerHTML=dash.map(x=>`<article class="card"><div class="thumb">${thumb(x.k)}</div><div class="body"><h3>${x.t}</h3><div class="dom">${x.d}</div><p>${x.p}</p></div></article>`).join('');
+
+const cases=[
+{t:"ERP vs BI reconciliation",p:"Monthly production figures in the ERP and the dashboards didn't match, and BI was getting the blame.",d:"Reconciled Infor LN against BI at serial level in Databricks SQL, tracing every gap to individual units.",r:"Proved <mark>three months</mark> of variances came from upstream data, not report logic.",g:["Databricks SQL","Infor LN","Reconciliation"]},
+{t:"Sugarcane harvester telematics",p:"Owners and internal teams had no single view of machine use, fuel and health.",d:"Built a Databricks gold model, utilisation and sensor-alert logic, and row-level security for internal and external users.",r:"A live fleet view with fuel metrics <mark>validated against OEM reports</mark>.",g:["Databricks","Power BI","IoT","RLS"]},
+{t:"Legacy migration to Databricks",p:"A dealer rewards dashboard ran on Excel, SharePoint and SQL Server, keyed on a recycled employee code.",d:"Migrated it to Databricks silver/gold tables and re-keyed it on a true primary key.",r:"Retired 2 legacy tables, with <mark>3,300+ records</mark> signed off by the business.",g:["Migration","Data modelling","SQL"]},
+{t:"AI agents for BI delivery",p:"Requirements arrived incomplete, and documentation and mockups ate hours on every project.",d:"Designed a 7-agent Microsoft 365 Copilot system with two approval gates for requirements, DAX impact tracing and SQL generation.",r:"<mark>Fewer requirement gaps</mark> and hours saved per project.",g:["Generative AI","Copilot agents","Process design"]}
+];
+document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><h3>${c.t}</h3><dl><dt>Problem</dt><dd>${c.p}</dd><dt>What I did</dt><dd>${c.d}</dd><dt>Result</dt><dd class="res">${c.r}</dd></dl><div class="tags">${c.g.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+
+const jobs=[
+{w:"Nov 2025 – Present",t:"Power BI Developer (Analytics Engineering)",o:"Integrated Wireless Solutions, client CNH Industrial",s:2025.83,e:2026.95,bg:"var(--mint)",fg:"#0f1115",short:"CNH Industrial",b:["10+ Power BI dashboards on Databricks across plants, fleets, dealers and customer teams","Serial-level ERP vs BI reconciliation in Databricks SQL","Excel and SQL Server reporting migrated to Databricks","Audit and repair of an abandoned customer-adoption report (10 defects)","7-agent Microsoft 365 Copilot system for the BI team"]},
+{w:"Jul 2024 – Nov 2025",t:"Trainer, Multi-Vendor Centre of Excellence",o:"SoftwareOne India",s:2024.5,e:2025.83,bg:"#3a3f48",fg:"#fff",short:"Trainer",b:["Trained 200+ people globally on Microsoft Dynamics CRM, agent building and the order lifecycle: procurement, quoting, margin, intercompany and delivery"]},
+{w:"Dec 2022 – Jun 2024",t:"Senior Associate, Master Data Management",o:"SoftwareOne India",s:2022.92,e:2024.5,bg:"#5b6270",fg:"#fff",short:"Master data",b:["Kept price-list master data accurate for Microsoft, Adobe, Veeam, Trellix and Acronis across licence, subscription and maintenance products"]},
+{w:"Aug 2021 – Nov 2022",t:"Senior Benefits Processor",o:"Aon",s:2021.58,e:2022.92,bg:"#9aa3ae",fg:"#0f1115",short:"Aon",b:["Reduced reporting errors by 98% across North America and APAC by reconciling and validating 50+ benefits claims a week"]}
+];
+const t0=2021;const ordered=[...jobs].sort((a,b)=>a.s-b.s);
+document.getElementById('track').innerHTML=`<div style="flex:${ordered[0].s-t0};border:0"></div>`+ordered.map(j=>`<div style="flex:${j.e-j.s};background:${j.bg};color:${j.fg}">${j.short}</div>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.w}</div><div><h3>${j.t}<small>${j.o}</small></h3><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+const skills=[
+["Data engineering",["Databricks SQL","Spark SQL","Medallion architecture","Dimensional modelling","ETL","Azure SQL","SQL Server","Data quality"]],
+["BI and visualisation",["Power BI","DAX","Power Query","Semantic models","Row-level security","Executive dashboards","Data storytelling"]],
+["Python and AI",["Python","pandas","NumPy","SciPy","pytest","Git","Copilot agents","Prompt engineering"]],
+["Finance",["Financial statements","Factor models","Portfolio optimisation","Performance attribution","Variance analysis"]]
+];
+document.getElementById('skills-grid').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${h}</h3><div class="tags">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+// efficient frontier: 3 assets, closed-form Markowitz on the long-only segment, then equities+bonds to 100% equities
+const names=["Equities","Bonds","Gold"],mu=[0.085,0.04,0.055],vol=[0.16,0.06,0.15],rho=[[1,0.1,0.05],[0.1,1,0.2],[0.05,0.2,1]],rf=0.03;
+const S=mu.map((_,i)=>mu.map((_,j)=>rho[i][j]*vol[i]*vol[j]));
+const inv3=m=>{const[a,b,c]=m[0],[d,e,f]=m[1],[g,h,k]=m[2];const A=e*k-f*h,B=-(d*k-f*g),C=d*h-e*g,det=a*A+b*B+c*C;return[[A,-(b*k-c*h),b*f-c*e],[B,a*k-c*g,-(a*f-c*d)],[C,-(a*h-b*g),a*e-b*d]].map(r=>r.map(x=>x/det))};
+const Si=inv3(S),mv=(M,v)=>M.map(r=>r.reduce((s,x,i)=>s+x*v[i],0)),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const one=[1,1,1],Sio=mv(Si,one),Sim=mv(Si,mu),A=dot(one,Sio),B=dot(one,Sim),C=dot(mu,Sim),D=A*C-B*B;
+const wAt=m=>Sio.map((x,i)=>((C-B*m)*x+(A*m-B)*Sim[i])/D),volAt=m=>Math.sqrt((A*m*m-2*B*m+C)/D);
+const pts=[];for(let m=B/A;m<=0.0851;m+=0.0005){const w=wAt(m);if(w.every(x=>x>-1e-9))pts.push({m,v:volAt(m),w})}
+{const last=pts[pts.length-1].m;for(let m=last+0.0005;m<=0.08501;m+=0.0005){const we=(m-mu[1])/(mu[0]-mu[1]),w=[we,1-we,0];pts.push({m,v:Math.sqrt(dot(w,mv(S,w))),w})}}
+let best=0;pts.forEach((p,i)=>{if((p.m-rf)/p.v>(pts[best].m-rf)/pts[best].v)best=i});
+const s=document.getElementById('ef'),risk=document.getElementById('risk'),fmt=x=>(x*100).toFixed(1)+'%';
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const L=40,R=14,T=12,Bm=30,vx=[0.04,0.17],my=[0.03,0.09];
+ const X=v=>L+(v-vx[0])/(vx[1]-vx[0])*(W-L-R),Y=m=>H-Bm-(m-my[0])/(my[1]-my[0])*(H-T-Bm);
+ const p=pts[Math.round(risk.value/100*(pts.length-1))],b=pts[best];let g='';
+ (W<520?[0.05,0.10,0.15]:[0.05,0.075,0.10,0.125,0.15]).forEach(v=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-Bm}" stroke="rgba(15,17,21,.1)"/><text x="${X(v)}" y="${H-10}" text-anchor="middle">${(v*100).toFixed(W<520?0:1)}%</text>`});
+ [0.04,0.06,0.08].forEach(m=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(m)}" y2="${Y(m)}" stroke="rgba(15,17,21,.1)"/><text x="${L-8}" y="${Y(m)+4}" text-anchor="end">${(m*100).toFixed(0)}%</text>`});
+ g+=`<text x="${W-R}" y="${H-Bm-6}" text-anchor="end">volatility →</text>`;
+ const slope=(b.m-rf)/b.v;
+ g+=`<line x1="${X(0.04)}" y1="${Y(rf+slope*0.04)}" x2="${X(0.17)}" y2="${Y(Math.min(rf+slope*0.17,0.095))}" stroke="#0f1115" stroke-dasharray="4 5" stroke-width="1.3" opacity=".45"/>`;
+ g+=`<path d="${pts.map((q,i)=>(i?'L':'M')+X(q.v).toFixed(1)+','+Y(q.m).toFixed(1)).join('')}" fill="none" stroke="#0f1115" stroke-width="3"/>`;
+ names.forEach((n,i)=>{g+=`<circle cx="${X(vol[i])}" cy="${Y(mu[i])}" r="4" fill="#3d4c45"/><text x="${X(vol[i])+(i===0?-8:8)}" y="${Y(mu[i])+(i===1?-8:i===0?16:4)}" text-anchor="${i===0?'end':'start'}">${n}</text>`});
+ g+=`<circle cx="${X(b.v)}" cy="${Y(b.m)}" r="6" fill="none" stroke="#0f1115" stroke-width="2"/><text x="${X(b.v)-10}" y="${Y(b.m)-12}" text-anchor="end" font-weight="600">max Sharpe</text>`;
+ g+=`<circle cx="${X(p.v)}" cy="${Y(p.m)}" r="9" fill="#0f1115" stroke="#fff" stroke-width="2.5"/>`;
+ s.innerHTML=g;
+ document.getElementById('rRet').textContent=fmt(p.m);
+ document.getElementById('rVol').textContent=fmt(p.v);
+ document.getElementById('rSh').textContent=((p.m-rf)/p.v).toFixed(2);
+ document.getElementById('weights').innerHTML=names.map((n,i)=>`<div class="wrow"><span>${n}</span><div class="wbar"><i style="width:${Math.max(0,p.w[i])*100}%"></i></div><em>${Math.round(Math.max(0,p.w[i])*100)}%</em></div>`).join('');
+};
+const ro=new ResizeObserver(draw);ro.observe(s);risk.addEventListener('input',draw);draw();
+}
+</script>
+</body>
+</html>
